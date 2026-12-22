@@ -17,6 +17,17 @@ Leafquay connects a web bookstore and Flutter client to the same catalog, reader
 </tr>
 </table>
 
+## Portfolio and walkthrough
+
+These portfolio pages are prepared locally. The links will become available when the portfolio is published.
+
+| Resource | What it covers |
+| --- | --- |
+| [Leafquay project page](https://ahmershah.dev/projects/leafquay) | Screenshots, architecture and local verification results |
+| [Narrated walkthrough](https://ahmershah.dev/projects/leafquay/walkthrough-720.mp4) · 2 min 10 sec | Follow two copies of Dune from search to the receipt and updated stock. [English captions](https://ahmershah.dev/projects/leafquay/walkthrough.vtt) |
+| [When Two Readers Buy the Last Book in Leafquay](https://ahmershah.dev/blogs/leafquay-when-two-readers-buy-the-last-book) · 7 min | How stock checks, request keys and transactions handle competing purchases |
+| [Leafquay case study](https://ahmershah.dev/blogs/leafquay-case-study-designing-a-bookstore-that-recovers) · 7 min | What broke during checkout and testing, what changed and what still needs a device test |
+
 ## First order
 
 Install Node.js 22.19 or later. From the repository root run `npm ci` and `npm start`. Open http://127.0.0.1:3000. Add two copies of *Dune*, enter a synthetic email and solve the local challenge. Read the code in the indicated mailbox under `.local/store`. Apply READ10 to reduce Rs. 4,380 to Rs. 3,942.
