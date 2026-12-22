@@ -1,14 +1,7 @@
 # Security policy
 
-## Supported versions
+The 1.0 series is maintained for private local evaluation. Security fixes should target the current main branch.
 
-This private academic repository is in planning and development. Supported releases will be listed after academic completion.
+Report a vulnerability confidentially to the repository owner through an approved private channel. Include the affected revision, expected behavior, impact and a minimal reproduction with synthetic data. Keep credentials, student information and sensitive details out of issues and pull requests.
 
-## Reporting a vulnerability
-
-While private, contact the maintainer confidentially through an approved private channel. Do not publish exploitable details, credentials, student data or assessment material in issues. After publication, use GitHub private vulnerability reporting if the feature is enabled.
-
-Include affected revision, impact, minimal local reproduction and suggested remediation using synthetic data. Follow the security engineering and academic submission documents.
-
-- [Security engineering](docs/SECURITY-ENGINEERING.md)
-- [Submission and publication plan](docs/SUBMISSION.md)
+See the [security model](docs/SECURITY-ENGINEERING.md) for controls and limitations and the [runtime guide](docs/RUNTIME.md) for configuration.

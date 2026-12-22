@@ -1,26 +1,36 @@
 # Semester project verification
 
-Aptech 5th semester (ADSE-I) · Target 2028-01-25.
+## Local verification on 22 December 2026
 
-## Test plan and release gates
+| Check | Result |
+| --- | --- |
+| Node 22.19.0 with E2E enabled | 16 checks passed including the parent suite. No failures or skipped tests. All 91 measured JavaScript functions ran. |
+| Chrome at 390 × 844 | Guest catalog through verified email, phone entry and discounted order receipt, no page errors or horizontal receipt overflow |
+| Verification layout | Google public v2 test widget and simulated v3 badge centered above the submit button on account and checkout pages at widths of 320, 390, 768 and 1280 pixels |
+| Provider-independent testing | Local mail file and arithmetic check exercise the full checkout flow. Mock responses exercise Resend and reCAPTCHA validation. Real email deliverability and real-world risk scores remain unverified. |
+| Discovery | 64 unique titles and covers, 4 pages, clean filters, suggestions, guide routes and missing page checks |
+| Competing requests | 5 and 10 shoppers each competed for one copy. One purchase per run, no duplicate on replay, one restock on cancellation |
+| Account and staff | One-time sign-in, throttling, staff delivery stages, buyer review, return and restock passed |
+| Inventory | Corrupt cover refusal, valid WebP upload, stale edit refusal, archive, sitemap removal and book 404 passed |
+| Flutter 3.50.4 | All 13 tests passed. An HTTP session against temporary SQLite exercised email verification, checkout, sign-out and offline recovery using simulated platform storage. Widget tests also covered sorting, reviews, form validation, inventory, file selection, fulfillment and refresh behavior. |
+| Authorization | Checked staff permissions, blocked accounts, access to another customer's receipt, review eligibility, sign-out and invalid role assignments. |
+| Chrome accessibility | Axe scanned 21 routes at 360 and 1280 pixels. No reported violations or page overflow across 42 scans. Search suggestions worked by keyboard. |
+| Image contrast | Axe flagged contrast for review. At six widths from 320 to 1600 pixels, the lowest sampled contrast for opaque hero text pixels against the underlying artwork was 4.98 to 1. Other image and interaction states need review. |
+| Checkout burst | 30 clients competed for seven copies. Seven orders succeeded, 23 returned conflict and zero copies remained. Across all responses the median was 124 ms, p95 was 159 ms and p99 was 164 ms with coverage enabled. |
+| npm audit | 0 reported vulnerabilities at test time |
+| Repeated reads | Six sessions made 360 requests over 122.6 seconds, with two seconds between batches. Catalog, detail, suggestion and store endpoints returned 360 successful responses. Median latency was 9 ms, p95 was 21 ms and p99 was 98 ms. This measures a paced local workload only. |
 
-- Build a requirements-to-test matrix against the assigned campus project brief. Map every supported user role, screen, endpoint, business workflow, failure path and unauthorized operation.
-- Test tools: Dart unit/widget/integration_test, Firebase Emulator Suite rules tests, Supabase function/storage integration, Android device E2E, Playwright for public/admin web surfaces if included, coverage, local load and Docker-backed mock services.
-- Require 100% measurable first-party branch coverage as a target and final release gate. Gate first-party Dart VM branch instrumentation using pinned Flutter/Dart coverage tooling and backend/Edge TypeScript branch coverage. Use Firebase Emulator Suite rules tests, Supabase local storage/function test fixtures, native Flutter integration_test and Android device checks. Include meaningful assertions, negative/exception cases, documented generated/vendor-only exclusions, and separate validation of uninstrumented native/database paths. Do not claim metrics until measured.
-- Use unit, integration, contract, component, E2E, accessibility and visual tests. Run Playwright for browser screens in Chromium/Firefox/WebKit and native Flutter integration/device tests when applicable. Validate permission denial, responsive and low-network/error/offline states, loading/empty and revalidation.
-- Execute complete task and role workflows with five then ten independent concurrent local clients, actual backend/database/emulator, deterministic synthetic seed and competing-operation barriers. Exercise transaction races, duplicates, retries, concurrency, stale edits, permission changes, and post-run data invariants.
-- Run Docker-backed or emulator-compatible local smoke, baseline load (5/10 users), ramped stress, spike, soak and recovery tests with k6 or relevant local harness. Record actual p50/p95/p99, error rates, resource use, queue lag and data consistency. Simulate service outage, process restart, backup/restore and clean clone.
-- Record each failure and repro, fix root cause, add regression case and rerun suite. Verify security controls, request validation, auth, role scopes, CSRF/CSP where browser applies, injection, abuse limits, malicious/corrupt upload fixtures, secret scanning and prompt-injection controls for AI when used.
-- Include authentic project screenshots, test table (expected, actual, pass/fail), SRS traceability, benchmark results and verified clean setup in report. Retain private assessment material separately.
+### Measured coverage
 
-## User journey
+| Runtime | Lines | Branches |
+| --- | --- | --- |
+| Node and Chrome V8 | 2,306 of 2,306 (100%) | 752 of 752 (100%) |
+| Flutter Dart VM | 568 of 568 (100%) | 178 of 178 (100%) |
 
-Customer verifies email, browses/filter books, adds cart/wishlist, submits sandbox order, reviews book, tracks delivery, administrator moderates catalog and updates order/stock. Concurrent last-book purchase and offline reconnection tested.
+Run `npm run coverage` for the JavaScript report in `coverage/summary.json` and the page scan in `coverage/accessibility.json`. JavaScript totals cover root application modules and public/app.js. V8 records runtime ranges. Browser coverage samples selected navigation stages. Flutter counts all three files in mobile/lib. Use the commands in the mobile README to regenerate its LCOV report. These instruments count branches differently and exclude native plugins, SQL internals and third-party packages.
 
-## Domain risks
+Run `node --test tests/load.js` on an idle port 3397. Run `node scripts/contrast.js` while the preview is running on port 3000.
 
-Unauthorized admin role, Firebase rules and storage leaks, forged payment/checkout, stock race, malicious cover upload, exposed privileged keys, offline price stale data.
+Use `npm run coverage -- --strict` and `node scripts/mobile-coverage.js --strict` to check the measured totals. Regenerate Flutter coverage before checking its LCOV file. Browser fixtures intercept external provider scripts and test success, failure and unavailable states. A source comparison prevents combining browser offsets from different script encodings.
 
-## Completion
-
-M9/M10 require actual measured results, zero unresolved release-blocking errors and reproducible demo. Verify private repo contents and assessment constraints before planned publication. 
+Native builds and plugins, screen reader behavior, live integrations and longer load tests still require separate verification. The Android SDK was absent on the Windows host. The security checks cover specific controls and do not constitute an independent audit. Full measured coverage only establishes that the instrumented code ran during testing. It cannot establish correctness for every input or sequence of actions.

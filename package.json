@@ -1,0 +1,35 @@
+{
+  "name": "leafquay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "preview:mobile": "node scripts/preview-mobile.js",
+    "test": "node --test tests/*.test.js",
+    "coverage": "node scripts/coverage.js",
+    "role": "node --env-file-if-exists=.env role.js"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "lucide-static": "^1.95.0",
+    "resend": "^6.50.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "istanbul-lib-coverage": "^3.2.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "v8-to-istanbul": "^9.3.0"
+  }
+}

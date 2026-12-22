@@ -6,6 +6,16 @@ on:
 permissions:
   contents: read
 jobs:
+  bookstore:
+    runs-on: ubuntu-latest
+    container: node:22.19.0-bookworm
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          npm ci
+          npm test
   planning-documents:
     runs-on: ubuntu-latest
     steps:

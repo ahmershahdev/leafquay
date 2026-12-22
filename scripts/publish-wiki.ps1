@@ -25,9 +25,30 @@ $mapping = [ordered]@{
     'docs/SECURITY-ENGINEERING.md' = 'Security.md'
     'docs/QUALITY.md' = 'Quality.md'
     'docs/SUBMISSION.md' = 'Submission.md'
+    'docs/SEO.md' = 'SEO.md'
+    'docs/RUNTIME.md' = 'Runtime.md'
+    'docs/PACKAGE.md' = 'Package.md'
+    'mobile/README.md' = 'Mobile.md'
 }
+New-Item -ItemType Directory -Force -Path (Join-Path $wikiClone 'images') | Out-Null
+Copy-Item -Path (Join-Path $repoRoot 'docs/screenshots/*.jpg') -Destination (Join-Path $wikiClone 'images')
+Copy-Item -LiteralPath (Join-Path $repoRoot 'docs/phone.jpg'), (Join-Path $repoRoot 'public/mark.svg') -Destination (Join-Path $wikiClone 'images')
 foreach ($source in $mapping.Keys) {
-    Copy-Item -LiteralPath (Join-Path $repoRoot $source) -Destination (Join-Path $wikiClone $mapping[$source])
+    $body = [IO.File]::ReadAllText((Join-Path $repoRoot $source))
+    $body = $body.Replace('screenshots/', 'images/').Replace('](phone.jpg)', '](images/phone.jpg)')
+    $body = $body.Replace('../../public/mark.svg', 'images/mark.svg').Replace('../images/', 'images/')
+    $body = $body.Replace('](../SECURITY.md)', "](https://github.com/$repoName/blob/main/SECURITY.md)")
+    foreach ($file in @('PROJECT-REPORT.md','Leafquay-report.html','Leafquay.pptx')) {
+        $body = $body.Replace("]($file)", "](https://github.com/$repoName/blob/main/docs/$file)")
+    }
+    foreach ($file in $mapping.Keys) {
+        if ($file.StartsWith('docs/')) {
+            $name = [IO.Path]::GetFileName($file)
+            $target = [IO.Path]::GetFileNameWithoutExtension($mapping[$file])
+            $body = $body.Replace("]($name)", "](https://github.com/$repoName/wiki/$target)")
+        }
+    }
+    [IO.File]::WriteAllText((Join-Path $wikiClone $mapping[$source]), $body, [Text.UTF8Encoding]::new($false))
 }
 git -C $wikiClone status --short
 if (-not $Push) {
@@ -35,7 +56,7 @@ if (-not $Push) {
     return
 }
 
-git -C $wikiClone add -- Home.md _Sidebar.md Roadmap.md Architecture.md Design.md Security.md Quality.md Submission.md
+git -C $wikiClone add -- Home.md _Sidebar.md Roadmap.md Architecture.md Design.md Security.md Quality.md Submission.md Runtime.md Package.md SEO.md Mobile.md images
 if ($LASTEXITCODE -ne 0) { throw 'Wiki staging failed.' }
 
 git -C $wikiClone diff --cached --quiet

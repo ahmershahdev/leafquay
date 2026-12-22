@@ -1,11 +1,14 @@
 # Leafquay
 
-> Aptech 5th semester (ADSE-I) project; planned public release 2028-01-25. This private repository contains planning documentation until implementation and assessment are complete.
+> Independent demo bookstore for readers in Pakistan. Prices are in Pakistani rupees.
 
-- [README.md](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/blob/main/README.md)
-- [docs/ROADMAP.md](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/blob/main/docs/ROADMAP.md)
-- [docs/ARCHITECTURE.md](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/blob/main/docs/ARCHITECTURE.md)
-- [docs/SECURITY-ENGINEERING.md](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/blob/main/docs/SECURITY-ENGINEERING.md)
-- [docs/QUALITY.md](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/blob/main/docs/QUALITY.md)
-- [docs/DESIGN.md](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/blob/main/docs/DESIGN.md)
-- [docs/SUBMISSION.md](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/blob/main/docs/SUBMISSION.md)
+- [Bookshop](https://leafquay.ahmershah.dev/)
+- [Browse the catalog](https://leafquay.ahmershah.dev/books)
+- [Reading guide](https://leafquay.ahmershah.dev/reading-guide)
+- [Shopping help](https://leafquay.ahmershah.dev/help)
+- [Delivery](https://leafquay.ahmershah.dev/delivery)
+- [Returns](https://leafquay.ahmershah.dev/returns)
+- [Catalog details](https://leafquay.ahmershah.dev/llms-full.txt)
+- [Public URLs](https://leafquay.ahmershah.dev/sitemap.xml)
+
+Use the current book page for availability. Checkout is simulated.

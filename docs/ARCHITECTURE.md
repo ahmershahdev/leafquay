@@ -1,41 +1,113 @@
-# Proposed architecture and logical ERD
+# Architecture
 
-Book discovery, wishlists, shopping cart, sandbox checkout and orders, user profiles, reviews, admin catalog and delivery management.
+The browser and Flutter client share one order service. The browser renders HTML on the server, then uses JavaScript for search suggestions and bag updates. Flutter reads JSON and uses the same mutation endpoint as the storefront.
 
-Aptech 5th Semester (ADSE-I); planned release 2028-01-25.
+~~~mermaid
+flowchart LR
+  Web["Browser"] -->|HTML and JSON| API["Express"]
+  App["Flutter"] -->|JSON| API
+  API --> Guard["Session, CSRF and role checks"]
+  Guard --> Ops["Catalog and order operations"]
+  Ops --> DB[("SQLite")]
+  Ops --> Media["WebP covers"]
+  Guard --> Local["Local code mailbox"]
+  Guard -. optional .-> Providers["Resend and reCAPTCHA"]
+~~~
 
-## Stack
+## Entity relationships
 
-Flutter, Dart, Firebase Authentication, Firebase Realtime Database, Supabase Storage, Edge Functions, Firebase Emulator Suite
-
-The architecture is planned, to be refined in M1 and updated to actual implementation at final review.
-
-```mermaid
-flowchart TD
-    U[Student / role-based demo users] --> C[Flutter Dart mobile app]
-    C --> A[Firebase rules and Supabase storage]
-    A --> D[Authorization and domain services]
-    D --> B[Firebase Realtime Database]
-    D --> J[Controlled background work / integrations]
-    J --> D
-    D --> O[Redacted audit and useful metrics]
-```
-
-```mermaid
+~~~mermaid
 erDiagram
-    USER ||--o{ CART_ITEM : holds
-    BOOK ||--o{ CART_ITEM : selected
-    BOOK ||--o{ REVIEW : receives
-    USER ||--o{ ORDER : places
-    ORDER ||--|{ ORDER_LINE : contains
-    BOOK ||--o{ ORDER_LINE : references
-    ORDER ||--o{ DELIVERY_EVENT : tracks
-    USER ||--o{ ADDRESS : owns
-```
+    USERS ||--o{ SESSIONS : authenticates
+    USERS ||--o{ CODES : requests
+    USERS ||--o{ ITEMS : keeps
+    BOOKS ||--o{ ITEMS : references
+    USERS ||--o{ ORDERS : places
+    ORDERS ||--|{ EVENTS : records
+    USERS ||--o{ REVIEWS : writes
+    BOOKS ||--o{ REVIEWS : receives
+    USERS ||--o{ AUDIT : performs
+    USERS {
+        int id PK
+        string email UK
+        string role
+        int rev
+        int blocked
+    }
+    BOOKS {
+        int id PK
+        string slug UK
+        int stock
+        int price
+        int version
+    }
+    ITEMS {
+        int uid PK,FK
+        int book PK,FK
+        int qty
+        int saved
+    }
+    ORDERS {
+        int id PK
+        int uid FK
+        string request
+        string lines
+        int total
+        string state
+    }
+    EVENTS {
+        int id PK
+        int oid FK
+        string state
+        string created
+    }
+    REVIEWS {
+        int uid PK,FK
+        int book PK,FK
+        int rating
+        int reported
+    }
+~~~
 
-## Engineering decisions
+The diagram shows selected fields and logical associations. A single item row holds the saved flag and bag quantity independently. Each order keeps a JSON snapshot of the purchased lines, preserving the title and price that appeared at checkout. A unique buyer and request pair prevents duplicate orders.
 
-- Keep authentication, business policies, validation, data access and presentation boundaries explicit. Model access for Customer, bookstore administrator, stock operator, support agent. Verify all protected operations on the backend/rules independently of frontend UI.
-- Maintain API/schema/contracts, migrations/fixtures or Firebase rule emulator configs, deterministic sample data, offline/error behavior and documented data invariants. Demonstrate concurrency, idempotency, input validation, secure uploads and reproducible local setup.
-- Use scoped public data only at publication and no real classmates, institute records, exam grades, credentials or real payments. Use synthetic demo data and original assets.
-- Document DFD, use-cases, data dictionary, module boundaries and environment/toolchain in M1. Update diagrams and technical report in M10.
+## Checkout
+
+~~~mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Express
+    participant D as SQLite
+    C->>S: Submit quote, request key and delivery details
+    S->>S: Check identity, CSRF and challenge
+    S->>D: Begin immediate transaction
+    alt Request already completed
+        D-->>S: Previous order
+    else Price or stock changed
+        S->>D: Roll back
+        S-->>C: Conflict and refresh
+    else Valid purchase
+        S->>D: Decrement stock and save receipt
+        S->>D: Record event and clear bag
+    end
+    opt Successful request
+        S->>D: Commit
+        S-->>C: Order reference
+    end
+~~~
+
+## Code map
+
+| Responsibility | Source |
+| --- | --- |
+| HTTP routes, security headers and limits | `server.js` |
+| Schema, migrations and transactions | `db.js` |
+| Catalog, filtering and clean paths | `catalog.js`, `browse.js` |
+| HTML and guides | `views.js`, `pages.js` |
+| Session and business rules | `actions.js`, `protection.js` |
+| Reader and staff JSON | `mobile-api.js` |
+| Flutter screens and HTTP client | `mobile/lib` |
+
+## Data and recovery
+
+The app runs as a single process with SQLite in WAL mode. Staff inventory edits require a matching version. A stale edit or a changed quote requires a refresh. Stop the service before copying the data directory. Restore into a separate directory, start with that directory as `DATA_DIR` and verify receipts, stock and uploaded covers before replacing live data.

@@ -1,68 +1,148 @@
-# Leafquay — Aptech DISM 5th Semester (ADSE-I)
+<p align="center"><img src="public/mark.svg" alt="Leafquay open book and leaf emblem" width="88"></p>
+<h1 align="center">Leafquay</h1>
+<p align="center"><strong>An independent bookstore for web and mobile</strong></p>
+<p align="center"><a href="#run-locally">Quick start</a> · <a href="https://github.com/ahmershahdev/leafquay/wiki">Wiki</a> · <a href="docs/QUALITY.md">Test results</a> · <a href="https://github.com/ahmershahdev/leafquay/releases">Releases</a></p>
 
-**Online bookstore mobile application**
+Leafquay lets readers in Pakistan browse **64 books across 15 genres**, save titles, place a simulated cash-on-delivery order and follow it through delivery or return. Staff manage stock, orders and reported reviews from the same catalog.
 
-Academic track: Aptech DISM / ACCP (Semester 5, ADSE-I).
+<table>
+<tr>
+<td width="50%"><a href="docs/screenshots/storefront.jpg"><img src="docs/screenshots/storefront.jpg" alt="Home page with lighthouse artwork and staff picks" width="100%"></a><br><strong>Storefront</strong> · Staff picks and discovery</td>
+<td width="50%"><a href="docs/screenshots/catalog.jpg"><img src="docs/screenshots/catalog.jpg" alt="Catalog grid with genre and sorting controls" width="100%"></a><br><strong>Catalog</strong> · Filter and compare books</td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/screenshots/detail.jpg"><img src="docs/screenshots/detail.jpg" alt="Dune book details with price and stock" width="100%"></a><br><strong>Book details</strong> · Availability and reviews</td>
+<td width="50%"><a href="docs/screenshots/bag.jpg"><img src="docs/screenshots/bag.jpg" alt="Bag with two selected titles and total in rupees" width="100%"></a><br><strong>Shopping bag</strong> · Quantities and subtotal</td>
+</tr>
+</table>
 
-| Planning item | Date or status |
-|---|---|
-| Planned semester completion / public repository date | **2028-01-25** (Pakistan time) |
-| Visibility | Private during development and assessment |
-| Publication | Planned on the stated date after actual semester completion, final verification and owner approval |
-| Graduation target | August 2028 |
+[Mobile website](docs/phone.jpg) · [Flutter client](mobile/README.md) · [Design notes](docs/DESIGN.md)
 
-Six-month academic planning cycle after 25 July 2027.
+## Run locally
 
-> Status: academic project foundation. Implementation, measured tests and faculty assessment are pending.
+Use Node.js 22.19 or later with npm. From the repository root run
 
-## Project scope
+```sh
+npm ci
+npm start
+```
 
-Book discovery, wishlists, shopping cart, sandbox checkout and orders, user profiles, reviews, admin catalog and delivery management.
+Open [the local bookstore](http://127.0.0.1:3000). The server creates its SQLite database in `.local/store`. **No Resend or Google account is needed for local use.**
 
-- **Flutter foundation, catalog and account roles** — Native Flutter app navigation, design system, verified email authentication, account recovery, customer/admin access and database rules. Book catalog, authors/categories, cover storage, detail screens, search/filter/sort and wishlist.
-- **Cart, checkout and transactional orders** — Cart quantities, validated pricing snapshots, delivery address, coupons and checkout sandbox or cash-on-delivery demo, atomic stock/order updates. Orders, confirmation, delivery progress, cancellation and eligible returns, receipts, duplicate request handling.
-- **Customer account and engagement** — Profile, address management, verified email change, order history, reviews and ratings, notification inbox. Offline cache/drafts, reconnect and data revalidation, accessible mobile UX, secure storage and profile privacy.
-- **Store administration and inventory** — Catalog create/edit/archive, cover upload with quarantine/type checks, inventory, admin management claims and scoped rules. Order stage transitions, stock reconciliation, review reporting, notifications, user moderation and reporting.
-- **Native reliability and backend rule verification** — Dart state management and typed models, server-side rules/transaction tests, scoped storage tokens and edge function checks, emulator fixtures. Android device and supported iOS build paths, slow network, offline cart, duplicate checkout, concurrent stock reservation, upload recovery and mobile performance.
+1. Find *Dune*, save it and add two copies. The bag count changes while the book stays open.
+2. At checkout, use a fictional email address. Solve the arithmetic question and read the one-time code in the mailbox file named on the verification screen.
+3. Enter synthetic delivery details and apply `READ10`. At the seed price of Rs. 2,190 each, the two books total Rs. 3,942 after the discount. No charge or shipment occurs.
+4. In a separate browser profile, sign in as `staff@example.test`. Run `npm run role -- staff@example.test admin` locally and refresh to manage the order.
 
-## Stack and roles
+For a phone-sized Chrome preview, keep the server running and use `npm run preview:mobile`. The [Flutter setup guide](mobile/README.md) covers Android and iOS source builds. Native packages and device testing remain outside this release.
 
-**Aptech-aligned stack:** Flutter, Dart, Firebase Authentication, Firebase Realtime Database, Supabase Storage, Edge Functions, Firebase Emulator Suite.
+## Stack
 
-**Intended users:** Customer, bookstore administrator, stock operator, support agent.
+| Layer | Implementation |
+| --- | --- |
+| Web | Server-rendered HTML, CSS, JavaScript, Newsreader, DM Sans and Lucide |
+| Mobile | Flutter, Dart, secure storage and file selection |
+| Service | Node.js, Express 5, SQLite with WAL transactions and Sharp for WebP covers |
+| Verification | Local mailbox and arithmetic challenge, optional Resend and Google reCAPTCHA for web |
+| Testing | Node test runner, Chrome through Playwright, axe-core, V8 and Flutter LCOV |
 
-## Semester milestones
+## Architecture
 
-| Milestone | Work |
-|---|---|
-| [M1](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Academic eProject requirements, architecture and research |
-| [M2](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Secure platform, data model and development foundation |
-| [M3](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Flutter foundation, catalog and account roles |
-| [M4](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Cart, checkout and transactional orders |
-| [M5](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Customer account and engagement |
-| [M6](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Store administration and inventory |
-| [M7](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Native reliability and backend rule verification |
-| [M8](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Design, security and reliability |
-| [M9](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Full branch coverage, E2E and concurrent stress verification |
-| [M10](https://github.com/ahmershahdev/aptech-dism-semester-5-leafquay/milestones) | Aptech submission, final verification and planned publication |
+The browser and Flutter client share one order service. The browser renders HTML on the server, then uses JavaScript for search suggestions and bag updates. Flutter reads JSON and uses the same mutation endpoint as the storefront.
 
-- [Detailed semester roadmap](docs/ROADMAP.md)
-- [Architecture and proposed ERD](docs/ARCHITECTURE.md)
-- [Security engineering](docs/SECURITY-ENGINEERING.md)
-- [Testing, coverage and concurrent-user verification](docs/QUALITY.md)
-- [Design and academic showcase](docs/DESIGN.md)
-- [Academic submission and publication plan](docs/SUBMISSION.md)
-- [Wiki source](docs/wiki/README.md)
+~~~mermaid
+flowchart LR
+  Web["Browser"] -->|HTML and JSON| API["Express"]
+  App["Flutter"] -->|JSON| API
+  API --> Guard["Session, CSRF and role checks"]
+  Guard --> Ops["Catalog and order operations"]
+  Ops --> DB[("SQLite")]
+  Ops --> Media["WebP covers"]
+  Guard --> Local["Local code mailbox"]
+  Guard -. optional .-> Providers["Resend and reCAPTCHA"]
+~~~
 
-## Curriculum and independent project reference
+### Entity relationships
 
-- [Aptech Pakistan HDSE curriculum](https://aptech-education.com.pk/assets/docs/HDSE.pdf#page=2)
-- [Aptech semester 5 bookstore reference](https://github.com/hasnaintanoli/BookStore)
+~~~mermaid
+erDiagram
+    USERS ||--o{ SESSIONS : authenticates
+    USERS ||--o{ CODES : requests
+    USERS ||--o{ ITEMS : keeps
+    BOOKS ||--o{ ITEMS : references
+    USERS ||--o{ ORDERS : places
+    ORDERS ||--|{ EVENTS : records
+    USERS ||--o{ REVIEWS : writes
+    BOOKS ||--o{ REVIEWS : receives
+    USERS ||--o{ AUDIT : performs
+    USERS {
+        int id PK
+        string email UK
+        string role
+        int rev
+        int blocked
+    }
+    BOOKS {
+        int id PK
+        string slug UK
+        int stock
+        int price
+        int version
+    }
+    ITEMS {
+        int uid PK,FK
+        int book PK,FK
+        int qty
+        int saved
+    }
+    ORDERS {
+        int id PK
+        int uid FK
+        string request
+        string lines
+        int total
+        string state
+    }
+    EVENTS {
+        int id PK
+        int oid FK
+        string state
+        string created
+    }
+    REVIEWS {
+        int uid PK,FK
+        int book PK,FK
+        int rating
+        int reported
+    }
+~~~
 
-Use the relevant campus-issued project brief and assessment rubric for exact submission requirements. This project has independent original implementation and branding, inspired by the academic project type.
+The diagram shows selected fields and logical associations. A single item row holds the saved flag and bag quantity independently. Each order keeps a JSON snapshot of the purchased lines, preserving the title and price that appeared at checkout. A unique buyer and request pair prevents duplicate orders.
 
-## Local development and submission
 
-M1 establishes pinned toolchain and clean local fixtures. Final README includes verified build/run commands, actual logo, ERD and architecture, screenshot grid, assessment/demo instructions and measured evidence. No external deployment is required for the planned portfolio release.
 
-[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) · [Apache-2.0](LICENSE)
+[Checkout sequence and source map](docs/ARCHITECTURE.md) · [Runtime configuration](docs/RUNTIME.md)
+
+## Security and discovery
+
+- **Access**. The server checks sessions, CSRF tokens, request origin or mobile headers, ownership and role permissions. It uses nonce-based CSP, parameterized SQL, rate limits and staff-only image processing. [Security model](docs/SECURITY-ENGINEERING.md)
+- **Ordering**. Checkout validates the current quote and available stock in one transaction. Replaying the same request cannot create a second order. [Order lifecycle](docs/PROJECT-REPORT.md)
+- **Search**. Public pages use canonical URLs, Open Graph metadata and JSON-LD. The sitemap, robots rules and catalog summaries follow the current catalog. The configured domain is a metadata target. This release runs locally. [SEO and indexing](docs/SEO.md)
+
+## Verification
+
+The local v1.0.0 run passed **16 web and service checks and 13 Flutter tests**. The measured application lines and branches reached 100% in both suites. The [verification record](docs/QUALITY.md) explains the scope, including simulated device storage and provider responses.
+
+```sh
+npm test
+npm run coverage -- --strict
+node --test tests/load.js
+```
+
+The coverage run requires Google Chrome. Run the Flutter suite separately from `mobile` with `flutter pub get` and `flutter test --coverage --branch-coverage --concurrency=1`. Then run `node scripts/mobile-coverage.js --strict` from the repository root.
+
+## Project resources
+
+Aptech DISM / ACCP · Semester 5 · ADSE-I · [Academic report](docs/PROJECT-REPORT.md) · [Offline diagrams and report](docs/Leafquay-report.html) · [Presentation](docs/Leafquay.pptx)
+
+[Distribution guide](docs/PACKAGE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Apache 2.0](LICENSE)

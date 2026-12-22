@@ -1,12 +1,25 @@
-# Original semester project design
+# Storefront design
 
-Leafquay — Online bookstore mobile application.
+The open-book mark combines two leaves with a rising sun. The harbor illustration introduces the store. Newsreader headings, DM Sans text, dark green controls and a cream background carry through the catalog, book pages and checkout.
 
-Research relevant product and Awwwards-inspired interfaces, document original visual decisions, prioritize actual user workflows and assessment scenarios, use appropriate typography and spacing, clear navigation, accessible tables/forms, mobile/responsive layout, light/dark theme where useful, usable error/loading/empty states and focus/accessibility.
+<table>
+<tr>
+<td width="50%"><a href="screenshots/storefront.jpg"><img src="screenshots/storefront.jpg" alt="Home page with lighthouse artwork and staff picks" width="100%"></a><br><strong>Storefront</strong> · Staff picks and discovery</td>
+<td width="50%"><a href="screenshots/catalog.jpg"><img src="screenshots/catalog.jpg" alt="Catalog grid with genre and sorting controls" width="100%"></a><br><strong>Catalog</strong> · Filter and compare books</td>
+</tr>
+<tr>
+<td width="50%"><a href="screenshots/detail.jpg"><img src="screenshots/detail.jpg" alt="Dune book details with price and stock" width="100%"></a><br><strong>Book details</strong> · Availability and reviews</td>
+<td width="50%"><a href="screenshots/bag.jpg"><img src="screenshots/bag.jpg" alt="Bag with two selected titles and total in rupees" width="100%"></a><br><strong>Shopping bag</strong> · Quantities and subtotal</td>
+</tr>
+</table>
 
-- Apply WCAG 2.2 AA target for public web surfaces and comprehensible accessible native flows for mobile. Use motion/3D only when purposeful with reduced-motion fallback.
-- Public site pages (if included) use semantic headings, clean slugs, breadcrumbs, correct 404, canonical metadata, JSON-LD matching visible content, sitemap/robots, gzip/Brotli, scoped cache invalidation and clearly indicated offline/reconnection.
-- Provide original logo and final screenshots from actual tested build. Capture aligned 2x2 or 3x3 image grid with alt text, accurate tech stack, architecture/ERD, walkthrough and real test evidence in README and project documentation.
-- No private data in screenshots, public docs, or assessment exports.
+## Interaction decisions
 
-[WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Awwwards mobile guidelines](https://www.awwwards.com/mobile-excellence-guidelines.pdf)
+- Search suggests books as the reader types. Arrow keys select a result, Enter follows it and Escape dismisses the menu.
+- Filters use readable catalog paths. A reader can share a genre or sort order without sharing a session.
+- Adding a book preserves the current view. The bag counter and status message confirm the change. The animated transition respects reduced motion.
+- On narrow screens, search moves below the main navigation. The [phone screenshot](phone.jpg) shows the responsive website. Flutter uses its own screens and the same service.
+
+## Reproduce the gallery
+
+Run `node scripts/screenshots.js` with Chrome installed and port 3399 available. The script creates a temporary store, captures four 1280 by 880 views and removes its temporary store on exit. The illustration and cover designs are demonstration artwork.

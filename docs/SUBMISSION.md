@@ -1,24 +1,19 @@
-# Aptech semester submission and planned publication
+# Academic handover
 
-| Item | Detail |
-|---|---|
-| Project | Leafquay |
-| Term | 5th Semester (ADSE-I) |
-| Track label | Aptech DISM / ACCP |
-| Planned public release | **2028-01-25** (Asia/Karachi) |
-| Visibility until release | Private |
-| Graduation target | August 2028 |
+Leafquay is an Aptech DISM / ACCP Semester 5 project for ADSE-I. The private release is for local evaluation. It does not change repository visibility or deploy a website.
 
-Six-month academic planning cycle after 25 July 2027.
+## Materials
 
-## Submission checklist
+- [Project report](PROJECT-REPORT.md) with scope, acceptance criteria, diagrams, data dictionary and demonstration script
+- [Offline report](Leafquay-report.html) with embedded artwork, rendered diagrams and measured results
+- [Presentation](Leafquay.pptx) with speaker notes
+- [Verification record](QUALITY.md) covering test scope and limitations
+- [Source releases](https://github.com/ahmershahdev/leafquay/releases) with the Flutter project and web application
 
-- [ ] Obtain exact campus eProject brief and evaluation rubric from faculty.
-- [ ] Produce SRS (problem, roles, functional and non-functional requirements and traceability), DFD, UML/use-case/sequence, actual ERD/database dictionary, stack and architecture diagrams.
-- [ ] Build working original project with synthetic demo records, seeded users, clean installation instructions, user/admin flows and known limitations.
-- [ ] Document test matrix, actual unit/integration/E2E/coverage and stress reports, defects and regressions, security and data integrity checks.
-- [ ] Prepare report and presentation/demo in campus-required format, screenshots, final logo, source code and relevant APK/build deliverables. Use only authorized material and avoid exposing student identifiers.
-- [ ] Confirm actual semester completion and assessment outcome. Review Git history, dependencies/assets/licenses, secrets, dataset privacy and repo eligibility. Verify README/public docs/wiki reflect actual work.
-- [ ] Record planned release date. Owner changes GitHub visibility after verification and academic completion. Repository privacy is maintained during development.
+## Demonstration checklist
 
-No automatic visibility change is scheduled. If academic schedule shifts, update this date, repository description, README and M10 milestone together.
+1. Use a fresh local data directory and fictional customer details. Start the server and show the catalog and bag.
+2. Verify an email through the demo mailbox, place a discounted order and compare the receipt with the calculated price.
+3. Use a separate staff account to deliver the order. Demonstrate the review, return and stock recovery flows.
+4. Show the measured results and distinguish browser emulation from native platform testing.
+5. Confirm the faculty rubric, permitted assets and assessment format. Exclude credentials, real records, local mail, SDKs and databases. Keep the project private unless the owner separately authorizes publication.

@@ -1,0 +1,36 @@
+name: Private bookstore package
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    if: github.repository == 'ahmershahdev/leafquay' && github.event.repository.private
+    runs-on: ubuntu-latest
+    container: node:22.19.0-bookworm
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare and verify the web distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/package-store.js "$RUNNER_TEMP/store"
+          cd "$RUNNER_TEMP/store"
+          npm ci --omit=dev
+          node --check server.js
+          npm pack --ignore-scripts
+          mv ahmershahdev-leafquay-*.tgz "$RUNNER_TEMP/store.tgz"
+      - name: Publish to GitHub Packages
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/registry.npmrc"
+          echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
+          npm publish "$RUNNER_TEMP/store.tgz" --registry=https://npm.pkg.github.com --ignore-scripts
+          npm view "@ahmershahdev/leafquay@${GITHUB_REF_NAME#v}" version --registry=https://npm.pkg.github.com
